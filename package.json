@@ -18,6 +18,8 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
     "@iconify-json/logos": "^1.2.21",
     "@iconify-json/lucide": "^1.2.164",
     "@tailwindcss/turbopack": "4.3.3",

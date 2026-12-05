@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Noto_Serif, Pacifico, Source_Code_Pro } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/providers'
+import { BRAND } from '@/lib/brand'
 import { themeBootScript } from '@/lib/theme'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -10,8 +11,23 @@ const sourceCodePro = Source_Code_Pro({ subsets: ['latin'], variable: '--font-so
 const pacifico = Pacifico({ subsets: ['latin'], weight: '400', variable: '--font-pacifico' })
 
 export const metadata: Metadata = {
-  title: { default: 'Notes', template: '%s · Notes' },
-  description: 'A note-taking app built with Rudiment UI.',
+  metadataBase: new URL(BRAND.siteUrl),
+  title: { default: BRAND.title, template: '%s · Notes' },
+  description: BRAND.description,
+  applicationName: 'Notes',
+  openGraph: {
+    type: 'website',
+    siteName: 'Rudiment UI',
+    title: BRAND.title,
+    description: BRAND.description,
+    url: '/',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: BRAND.title,
+    description: BRAND.description,
+  },
 }
 
 export const viewport: Viewport = {
