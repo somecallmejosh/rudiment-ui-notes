@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import { RudiButton, RudiIcon, RudiRadio, RudiRadioGroup, rudiToast } from 'rudiment-ui'
 import { saveSettingsAction } from '@/app/actions'
 import { ICONS } from '@/lib/icons'
@@ -28,6 +29,8 @@ export function ThemeSettings({ kind }: { kind: 'color' | 'font' }) {
   const current = kind === 'color' ? settings.colorTheme : settings.fontTheme
   const [value, setValue] = useState<string>(current)
   const [pending, setPending] = useState(false)
+  const router = useRouter()
+  const [, startTransition] = useTransition()
   const options = kind === 'color' ? COLOR_OPTIONS : FONT_OPTIONS
   const title = kind === 'color' ? 'Color Theme' : 'Font Theme'
 
@@ -41,6 +44,7 @@ export function ThemeSettings({ kind }: { kind: 'color' | 'font' }) {
     setPending(false)
     if (!result.ok) return rudiToast.error(result.error)
     applyTheme(next)
+    startTransition(() => router.refresh())
     rudiToast.success('Settings updated successfully!')
   }
 

@@ -44,6 +44,10 @@ These are recorded so future projects can reuse the decisions.
 | 4 | Commit to `main`, or use feature branches and PRs? | **Commit to `main`** for this solo private repo. |
 | 5 | Enable Netlify Identity (dashboard only) and the Google provider? | **Done by the user**, with Google enabled. |
 | 6 | Must new users confirm their email before logging in, or autoconfirm? | **Require email confirmation** (Netlify's default). |
+| 7 | What should "Rudiment UI branded" OG/social images and favicon look like? | No question asked: the user maintains Rudiment UI. Claude reused the official mark (`favicon.svg` from rudiment-ui.netlify.app) and matched the style of its social card (dark grid, "R." lockup, red point accent). |
+| 8 | How should signed-in flows be tested, given Claude can't enter passwords on a live site? | **The user signs up, confirms, and logs in** in Claude's Chrome window; Claude tests from there. |
+| 9 | Identity's settings reported Google disabled. Keep the Google button? | **Keep it**; the user re-checks the dashboard setting. |
+| 10 | Continuous deploys from GitHub: link in the UI, or keep CLI deploys? | **The user links the repo in the Netlify UI.** |
 
 ### Findings that shaped the setup (2026-12-05)
 

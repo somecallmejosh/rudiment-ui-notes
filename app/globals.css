@@ -81,115 +81,118 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* PasswordField: the eye toggle sits inside the input, vertically centred on it. */
-.nt-password .rudi-input__field {
-  padding-inline-end: 2.75rem;
-}
-.nt-password__toggle {
-  position: absolute;
-  inset-inline-end: 0.5rem;
-  top: var(--nt-password-toggle-top, 1.75rem);
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2.75rem;
-  color: var(--nt-muted);
-  background: none;
-  border: 0;
-  border-radius: 0.375rem;
-  cursor: pointer;
-}
-.nt-password__toggle:hover {
-  color: var(--nt-text);
-}
-.nt-password__toggle:focus-visible {
-  outline: 2px solid var(--nt-blue-500);
-  outline-offset: 0;
-}
+/* App-specific CSS sits in the components layer: above Rudiment, below Tailwind utilities. */
+@layer components {
+  /* PasswordField: the eye toggle sits inside the input, vertically centred on it. */
+  .nt-password .rudi-input__field {
+    padding-inline-end: 2.75rem;
+  }
+  .nt-password__toggle {
+    position: absolute;
+    inset-inline-end: 0.5rem;
+    top: var(--nt-password-toggle-top, 1.75rem);
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2.75rem;
+    color: var(--nt-muted);
+    background: none;
+    border: 0;
+    border-radius: 0.375rem;
+    cursor: pointer;
+  }
+  .nt-password__toggle:hover {
+    color: var(--nt-text);
+  }
+  .nt-password__toggle:focus-visible {
+    outline: 2px solid var(--nt-blue-500);
+    outline-offset: 0;
+  }
 
-/* SearchField: visually hidden label, leading icon inside the field. */
-.nt-search .rudi-input__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.nt-search .rudi-input__field {
-  padding-inline-start: 2.75rem;
-}
-.nt-search__icon {
-  position: absolute;
-  inset-inline-start: 1rem;
-  top: 50%;
-  translate: 0 -50%;
-  color: var(--nt-muted);
-  pointer-events: none;
-  z-index: 1;
-}
+  /* SearchField: visually hidden label, leading icon inside the field. */
+  .nt-search .rudi-input__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nt-search .rudi-input__field {
+    padding-inline-start: 2.75rem;
+  }
+  .nt-search__icon {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--nt-muted);
+    pointer-events: none;
+    z-index: 1;
+  }
 
-/* The design's secondary "Cancel" button: filled grey, not outlined. Applied to a ghost RudiButton. */
-.nt-btn-muted.rudi-button,
-.nt-btn-muted {
-  background: var(--nt-subtle);
-  color: var(--nt-text-3);
-}
-.nt-btn-muted:hover {
-  background: var(--nt-surface);
-  color: var(--nt-text);
-  box-shadow: inset 0 0 0 1px var(--nt-border-strong);
-}
+  /* The design's secondary "Cancel" button: filled grey, not outlined. Applied to a ghost RudiButton. */
+  .nt-btn-muted.rudi-button,
+  .nt-btn-muted {
+    background: var(--nt-subtle);
+    color: var(--nt-text-3);
+  }
+  .nt-btn-muted:hover {
+    background: var(--nt-surface);
+    color: var(--nt-text);
+    box-shadow: inset 0 0 0 1px var(--nt-border-strong);
+  }
 
-/* Inline editor fields: borderless until hovered or focused. */
-.nt-field {
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 0.375rem;
-  padding: 0.25rem;
-  outline: none;
-  font: inherit;
-}
-.nt-field::placeholder {
-  color: var(--nt-muted);
-}
-.nt-field:hover {
-  background: var(--nt-hover);
-}
-.nt-field:focus-visible {
-  border-color: var(--nt-text);
-  background: transparent;
-}
+  /* Inline editor fields: borderless until hovered or focused. */
+  .nt-field {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    padding: 0.25rem;
+    outline: none;
+    font: inherit;
+  }
+  .nt-field::placeholder {
+    color: var(--nt-muted);
+  }
+  .nt-field:hover {
+    background: var(--nt-hover);
+  }
+  .nt-field:focus-visible {
+    border-color: var(--nt-text);
+    background: transparent;
+  }
 
-/* Full-width action buttons with left-aligned icon + label. */
-.nt-btn-start {
-  justify-content: flex-start;
-}
+  /* Full-width action buttons with left-aligned icon + label. */
+  .nt-btn-start {
+    justify-content: flex-start;
+  }
 
-/* Settings radio tiles: RudiRadio laid out as a bordered tile with the control on the right. */
-.nt-tiles .rudi-radio-group__label {
-  font-weight: 400;
-  color: var(--nt-text-2);
-  margin-bottom: 0.5rem;
-}
-.nt-tiles .rudi-radio-group__options {
-  gap: 1rem;
-}
-.nt-tile.rudi-radio {
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--nt-border);
-  border-radius: 0.75rem;
-}
-.nt-tile.rudi-radio:hover {
-  background: var(--nt-hover);
-}
-.nt-tile.rudi-radio:has(.rudi-radio__input:checked) {
-  background: var(--nt-subtle);
-}
-.nt-tile .rudi-radio__label {
-  min-width: 0;
+  /* Settings radio tiles: RudiRadio laid out as a bordered tile with the control on the right. */
+  .nt-tiles .rudi-radio-group__label {
+    font-weight: 400;
+    color: var(--nt-text-2);
+    margin-bottom: 0.5rem;
+  }
+  .nt-tiles .rudi-radio-group__options {
+    gap: 1rem;
+  }
+  .nt-tile.rudi-radio {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--nt-border);
+    border-radius: 0.75rem;
+  }
+  .nt-tile.rudi-radio:hover {
+    background: var(--nt-hover);
+  }
+  .nt-tile.rudi-radio:has(.rudi-radio__input:checked) {
+    background: var(--nt-subtle);
+  }
+  .nt-tile .rudi-radio__label {
+    min-width: 0;
+  }
 }

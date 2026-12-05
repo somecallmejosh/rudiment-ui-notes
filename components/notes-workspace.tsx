@@ -71,7 +71,7 @@ export function NotesWorkspace({ view }: { view: WorkspaceView }) {
       </section>
 
       {showEditor && (
-        <div className={`min-h-0 flex-1 lg:flex ${isDetail ? 'flex flex-col' : 'hidden'}`}>
+        <div className={`min-h-0 flex-1 lg:flex lg:flex-row ${isDetail ? 'flex flex-col' : 'hidden'}`}>
           <NoteEditor
             key={isCreating ? 'new' : selected!.id + selected!.updatedAt}
             note={isCreating ? null : selected}
