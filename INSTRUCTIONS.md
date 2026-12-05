@@ -46,8 +46,8 @@ These are recorded so future projects can reuse the decisions.
 | 6 | Must new users confirm their email before logging in, or autoconfirm? | **Require email confirmation** (Netlify's default). |
 | 7 | What should "Rudiment UI branded" OG/social images and favicon look like? | No question asked: the user maintains Rudiment UI. Claude reused the official mark (`favicon.svg` from rudiment-ui.netlify.app) and matched the style of its social card (dark grid, "R." lockup, red point accent). |
 | 8 | How should signed-in flows be tested, given Claude can't enter passwords on a live site? | **The user signs up, confirms, and logs in** in Claude's Chrome window; Claude tests from there. |
-| 9 | Identity's settings reported Google disabled. Keep the Google button? | **Keep it**; the user re-checks the dashboard setting. |
-| 10 | Continuous deploys from GitHub: link in the UI, or keep CLI deploys? | **The user links the repo in the Netlify UI.** |
+| 9 | Identity's settings reported Google disabled. Keep the Google button? | **Keep it.** The user enabled Google; Identity settings now report `google: true`. |
+| 10 | Continuous deploys from GitHub: link in the UI, or keep CLI deploys? | **The user linked the repo in the Netlify UI.** Pushes to `main` deploy automatically. |
 
 ### Findings that shaped the setup (2026-12-05)
 

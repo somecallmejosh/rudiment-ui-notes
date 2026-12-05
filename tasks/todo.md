@@ -35,6 +35,4 @@ Specs: `docs/figma-spec.md`, `docs/platform-research.md`. Decisions: `INSTRUCTIO
 - unlayered custom CSS beat Tailwind utilities; it's now in `@layer components`
 - Apply Changes stayed enabled after applying
 
-**Open for the user:**
-- link the GitHub repo in Netlify for continuous deploys
-- enable the Google provider in Identity
+**Resolved by the user (2026-12-05):** the GitHub repo is linked for continuous deploys (`main`, `pnpm run build`), and the Google provider is on (`google: true` in the Identity settings).
