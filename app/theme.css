@@ -1,0 +1,179 @@
+/*
+ * Figma tokens for the note app, mapped onto Rudiment's semantic `--rudi-*` tier.
+ * Rudiment's theme blocks have the same specificity as :root and come earlier
+ * (this file loads after `rudiment-ui/styles`), so `:root, [data-theme]` wins.
+ * Color themes: no attribute = light, data-theme="dark", data-theme="auto" (follows the OS).
+ * Font themes: data-font="sans" | "serif" | "mono" on <html>.
+ */
+
+:root {
+  /* Figma primitives */
+  --nt-neutral-950: #0e121b;
+  --nt-neutral-900: #191b25;
+  --nt-neutral-800: #232530;
+  --nt-neutral-700: #2b303b;
+  --nt-neutral-600: #525866;
+  --nt-neutral-500: #717784;
+  --nt-neutral-400: #99a0ae;
+  --nt-neutral-300: #cacfd8;
+  --nt-neutral-200: #e0e4ea;
+  --nt-neutral-100: #f3f5f8;
+  --nt-neutral-50: #f5f7fa;
+  --nt-neutral-0: #ffffff;
+  --nt-blue-700: #2547d0;
+  --nt-blue-500: #335cff;
+  --nt-blue-50: #ebf1ff;
+  --nt-green-500: #21c16b;
+  --nt-green-100: #d1fbe9;
+  --nt-red-500: #fb3748;
+  --nt-red-100: #ffd5d8;
+}
+
+/* Light (default) semantic roles */
+:root,
+[data-theme] {
+  color-scheme: light;
+  --nt-surface: var(--nt-neutral-0);
+  --nt-canvas: var(--nt-neutral-100);
+  --nt-subtle: var(--nt-neutral-100);
+  --nt-hover: var(--nt-neutral-50);
+  --nt-border: var(--nt-neutral-200);
+  --nt-border-strong: var(--nt-neutral-300);
+  --nt-text: var(--nt-neutral-950);
+  --nt-text-2: var(--nt-neutral-700);
+  --nt-text-3: var(--nt-neutral-600);
+  --nt-muted: var(--nt-neutral-500);
+  --nt-chip-bg: var(--nt-neutral-200);
+  --nt-chip-text: var(--nt-neutral-950);
+  --nt-brand-soft: var(--nt-blue-50);
+  --nt-overlay: rgb(14 18 27 / 0.5);
+  --nt-shadow: 0 8px 12px 0 rgb(240 240 240 / 0.6);
+}
+
+/* Dark semantic roles: same values for the explicit theme and for `auto` on a dark OS. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --nt-surface: var(--nt-neutral-950);
+  --nt-canvas: var(--nt-neutral-800);
+  --nt-subtle: var(--nt-neutral-800);
+  --nt-hover: var(--nt-neutral-900);
+  --nt-border: var(--nt-neutral-800);
+  --nt-border-strong: var(--nt-neutral-600);
+  --nt-text: var(--nt-neutral-0);
+  --nt-text-2: var(--nt-neutral-200);
+  --nt-text-3: var(--nt-neutral-300);
+  --nt-muted: var(--nt-neutral-400);
+  --nt-chip-bg: var(--nt-neutral-700);
+  --nt-chip-text: var(--nt-neutral-0);
+  --nt-brand-soft: var(--nt-neutral-700);
+  --nt-overlay: rgb(0 0 0 / 0.6);
+  --nt-shadow: 0 8px 12px 0 rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] {
+    color-scheme: dark;
+    --nt-surface: var(--nt-neutral-950);
+    --nt-canvas: var(--nt-neutral-800);
+    --nt-subtle: var(--nt-neutral-800);
+    --nt-hover: var(--nt-neutral-900);
+    --nt-border: var(--nt-neutral-800);
+    --nt-border-strong: var(--nt-neutral-600);
+    --nt-text: var(--nt-neutral-0);
+    --nt-text-2: var(--nt-neutral-200);
+    --nt-text-3: var(--nt-neutral-300);
+    --nt-muted: var(--nt-neutral-400);
+    --nt-chip-bg: var(--nt-neutral-700);
+    --nt-chip-text: var(--nt-neutral-0);
+    --nt-brand-soft: var(--nt-neutral-700);
+    --nt-overlay: rgb(0 0 0 / 0.6);
+    --nt-shadow: 0 8px 12px 0 rgb(0 0 0 / 0.4);
+  }
+}
+
+/* Rudiment semantic + component tokens, derived from the roles above in every theme. */
+:root,
+[data-theme] {
+  --rudi-color-brand-primary: var(--nt-blue-500);
+  --rudi-color-brand-primary-hover: var(--nt-blue-700);
+  --rudi-color-brand-primary-active: var(--nt-blue-700);
+  --rudi-color-text-on-brand: var(--nt-neutral-0);
+  --rudi-color-text-default: var(--nt-text);
+  --rudi-color-text-subtle: var(--nt-muted);
+  --rudi-color-text-disabled: var(--nt-neutral-300);
+  --rudi-color-background-surface-base: var(--nt-surface);
+  --rudi-color-background-surface: var(--nt-surface);
+  --rudi-color-background-surface-raised: var(--nt-subtle);
+  --rudi-color-background-surface-sunken: var(--nt-canvas);
+  --rudi-color-background-disabled: var(--nt-subtle);
+  --rudi-color-background-surface-overlay: var(--nt-overlay);
+  --rudi-color-border-default: var(--nt-border);
+  --rudi-color-border-control: var(--nt-border-strong);
+  --rudi-color-border-focus: var(--nt-blue-500);
+  --rudi-color-border-error: var(--nt-red-500);
+  --rudi-color-feedback-error: var(--nt-red-500);
+  --rudi-color-feedback-error-text: var(--nt-red-500);
+  --rudi-color-feedback-success: var(--nt-green-500);
+  --rudi-color-link: var(--nt-text);
+
+  --rudi-radius-sm: 0.25rem;
+  --rudi-radius-md: 0.5rem;
+  --rudi-radius-lg: 0.75rem;
+
+  --rudi-component-button-radius: 0.5rem;
+  --rudi-component-button-height-md: 2.75rem;
+  --rudi-component-button-padding-x-md: 1rem;
+  --rudi-component-button-destructive-bg: var(--nt-red-500);
+  --rudi-component-button-secondary-text: var(--nt-text);
+  --rudi-component-button-secondary-border: var(--nt-border-strong);
+  --rudi-component-button-secondary-hover-bg: var(--nt-subtle);
+  --rudi-component-icon-button-destructive-bg: var(--nt-red-500);
+  --rudi-component-input-height: 2.75rem;
+  --rudi-component-input-radius: 0.5rem;
+  --rudi-component-input-padding-x: 1rem;
+  --rudi-component-input-text: var(--nt-text);
+  --rudi-component-input-border: var(--nt-border-strong);
+  --rudi-component-input-placeholder-color: var(--nt-muted);
+  --rudi-component-input-description-font-size: 0.75rem;
+  --rudi-component-input-error-font-size: 0.75rem;
+  --rudi-component-nav-item-radius: 0.5rem;
+  --rudi-component-nav-item-text-color: var(--nt-text-2);
+  --rudi-component-nav-item-hover-bg: var(--nt-subtle);
+  --rudi-component-nav-item-hover-text: var(--nt-text);
+  --rudi-component-nav-item-active-font-weight: 500;
+  --rudi-component-nav-item-active-bg: var(--nt-subtle);
+  --rudi-component-nav-item-active-text: var(--nt-text);
+  --rudi-component-nav-item-icon-color: var(--nt-text-2);
+  --rudi-component-nav-item-active-icon-color: var(--nt-blue-500);
+  --rudi-component-dialog-body-color: var(--nt-text-2);
+  --rudi-component-tag-radius: 0.25rem;
+  --rudi-component-tag-default-bg: var(--nt-chip-bg);
+  --rudi-component-tag-default-text: var(--nt-chip-text);
+  --rudi-component-tag-default-border: transparent;
+  --rudi-component-tag-padding-x: 0.375rem;
+  --rudi-component-tag-font-weight: 400;
+  --rudi-component-dialog-radius: 0.75rem;
+  --rudi-component-dialog-title-font-size: 1rem;
+  --rudi-component-toast-radius: 0.5rem;
+  --rudi-component-brand-name-font-weight: 400;
+}
+
+/* Font themes. next/font exposes each family as a CSS variable on <html>. */
+:root,
+[data-theme] {
+  --nt-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --nt-font-serif: var(--font-noto-serif), ui-serif, Georgia, serif;
+  --nt-font-mono: var(--font-source-code-pro), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --nt-font: var(--nt-font-sans);
+  --rudi-font-family-sans: var(--nt-font);
+  --rudi-font-family-display: var(--nt-font);
+  --rudi-font-family-mono: var(--nt-font-mono);
+}
+
+html[data-font='serif'] {
+  --nt-font: var(--nt-font-serif);
+}
+
+html[data-font='mono'] {
+  --nt-font: var(--nt-font-mono);
+}

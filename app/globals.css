@@ -1,26 +1,195 @@
-@import "tailwindcss";
+/* Rudiment goes in its own layer, above Tailwind's preflight and below utilities, so a
+   utility class can adjust a Rudi component when a token doesn't cover it. */
+@layer theme, base, rudiment, components, utilities;
+@import 'tailwindcss';
+@import 'rudiment-ui/styles' layer(rudiment);
+@import './theme.css';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Expose the app's semantic roles to Tailwind utilities, e.g. bg-surface, text-muted, border-line. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--nt-surface);
+  --color-canvas: var(--nt-canvas);
+  --color-subtle: var(--nt-subtle);
+  --color-hover: var(--nt-hover);
+  --color-line: var(--nt-border);
+  --color-line-strong: var(--nt-border-strong);
+  --color-ink: var(--nt-text);
+  --color-ink-2: var(--nt-text-2);
+  --color-ink-3: var(--nt-text-3);
+  --color-muted: var(--nt-muted);
+  --color-chip: var(--nt-chip-bg);
+  --color-chip-ink: var(--nt-chip-text);
+  --color-brand: var(--nt-blue-500);
+  --color-brand-strong: var(--nt-blue-700);
+  --color-brand-soft: var(--nt-brand-soft);
+  --color-danger: var(--nt-red-500);
+  --color-success: var(--nt-green-500);
+  --font-sans: var(--nt-font);
+  --font-logo: var(--font-pacifico), cursive;
+  --shadow-nt: var(--nt-shadow);
+  --breakpoint-lg: 64rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Figma text presets */
+@utility text-preset-1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+@utility text-preset-2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+@utility text-preset-3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+@utility text-preset-4 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+@utility text-preset-5 {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+}
+@utility text-preset-6 {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--nt-surface);
+  color: var(--nt-text);
+  font-family: var(--nt-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* PasswordField: the eye toggle sits inside the input, vertically centred on it. */
+.nt-password .rudi-input__field {
+  padding-inline-end: 2.75rem;
+}
+.nt-password__toggle {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  top: var(--nt-password-toggle-top, 1.75rem);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2.75rem;
+  color: var(--nt-muted);
+  background: none;
+  border: 0;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+.nt-password__toggle:hover {
+  color: var(--nt-text);
+}
+.nt-password__toggle:focus-visible {
+  outline: 2px solid var(--nt-blue-500);
+  outline-offset: 0;
+}
+
+/* SearchField: visually hidden label, leading icon inside the field. */
+.nt-search .rudi-input__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nt-search .rudi-input__field {
+  padding-inline-start: 2.75rem;
+}
+.nt-search__icon {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--nt-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* The design's secondary "Cancel" button: filled grey, not outlined. Applied to a ghost RudiButton. */
+.nt-btn-muted.rudi-button,
+.nt-btn-muted {
+  background: var(--nt-subtle);
+  color: var(--nt-text-3);
+}
+.nt-btn-muted:hover {
+  background: var(--nt-surface);
+  color: var(--nt-text);
+  box-shadow: inset 0 0 0 1px var(--nt-border-strong);
+}
+
+/* Inline editor fields: borderless until hovered or focused. */
+.nt-field {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  padding: 0.25rem;
+  outline: none;
+  font: inherit;
+}
+.nt-field::placeholder {
+  color: var(--nt-muted);
+}
+.nt-field:hover {
+  background: var(--nt-hover);
+}
+.nt-field:focus-visible {
+  border-color: var(--nt-text);
+  background: transparent;
+}
+
+/* Full-width action buttons with left-aligned icon + label. */
+.nt-btn-start {
+  justify-content: flex-start;
+}
+
+/* Settings radio tiles: RudiRadio laid out as a bordered tile with the control on the right. */
+.nt-tiles .rudi-radio-group__label {
+  font-weight: 400;
+  color: var(--nt-text-2);
+  margin-bottom: 0.5rem;
+}
+.nt-tiles .rudi-radio-group__options {
+  gap: 1rem;
+}
+.nt-tile.rudi-radio {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--nt-border);
+  border-radius: 0.75rem;
+}
+.nt-tile.rudi-radio:hover {
+  background: var(--nt-hover);
+}
+.nt-tile.rudi-radio:has(.rudi-radio__input:checked) {
+  background: var(--nt-subtle);
+}
+.nt-tile .rudi-radio__label {
+  min-width: 0;
 }

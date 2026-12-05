@@ -21,6 +21,10 @@ This project will be hosted on Netlify.
 
 Code will live on Github but will be private.
 
+### Additional instructions (added 2026-12-05)
+
+- The project needs Rudiment UI branded Open Graph and social tags, the images they point to, and a favicon.
+
 - username: somecallmejosh.
 - Repo name: rudiment-ui-notes
 
@@ -38,6 +42,8 @@ These are recorded so future projects can reuse the decisions.
 | 2 | May Claude create the private GitHub repo, push, create the Netlify project, provision the database, and deploy without asking at each step? | **Yes, do all of it.** |
 | 3 | Build everything in Figma, or a core MVP first? | **Everything in Figma**: auth, notes CRUD, tags, archive, search, settings (color theme, font theme, change password), all breakpoints, light and dark. |
 | 4 | Commit to `main`, or use feature branches and PRs? | **Commit to `main`** for this solo private repo. |
+| 5 | Enable Netlify Identity (dashboard only) and the Google provider? | **Done by the user**, with Google enabled. |
+| 6 | Must new users confirm their email before logging in, or autoconfirm? | **Require email confirmation** (Netlify's default). |
 
 ### Findings that shaped the setup (2026-12-05)
 
