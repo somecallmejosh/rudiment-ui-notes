@@ -5,7 +5,7 @@ Create a new next.js app using the rudiment ui framework. The instructions for s
 MCP details: https://rudiment-ui.netlify.app/?path=/docs/getting-started-ai-mcp-server--docs
 LLMs.txt: https://rudiment-ui.netlify.app/?path=/docs/getting-started-ai-llms-txt--docs
 
-The full Figma project link is https://www.figma.com/design/8iBUZtOM5BaYyAS7zYRbPT/note-taking-web-app?node-id=2158-9116&p=f&t=cKanUVrvl3IJVYLL-0
+The design is the Frontend Mentor note-taking web app challenge (Figma file supplied by the owner; link removed).
 
 The Figma link contains the design system, the prototype, the components, and the project design files. It covers dark mode and light mode.
 

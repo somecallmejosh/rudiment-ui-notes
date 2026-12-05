@@ -1,6 +1,6 @@
 # Note-Taking Web App — Implementation Spec (from Figma)
 
-Source: https://www.figma.com/design/8iBUZtOM5BaYyAS7zYRbPT/note-taking-web-app (fileKey `8iBUZtOM5BaYyAS7zYRbPT`)
+Source: the Frontend Mentor note-taking web app Figma file (link removed).
 Screenshot any node with `get_screenshot(fileKey, nodeId)`. Values below come from Figma variables (`get_variable_defs`), `get_design_context` on key nodes, and screenshots. Anything marked **(inferred)** was read from a screenshot, not from a variable.
 
 ---
